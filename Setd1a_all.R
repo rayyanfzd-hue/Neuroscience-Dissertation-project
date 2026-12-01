@@ -1,3 +1,13 @@
+# Install packages
+if (!requireNamespace("BiocManager", quietly = TRUE)){
+  install.packages("BiocManager")
+  BiocManager::install()
+}
+BiocManager::install("IsoformSwitchAnalyzeR")
+install.packages("dplyr")
+BiocManager::install("edgeR")
+
+
 #Saves
 
 dir.create("results_Setd1a", showWarnings = FALSE)
@@ -8,6 +18,7 @@ saveRDS(aSwitchList_Setd1a,          "results_Setd1a/aSwitchList_Setd1a.rds")
 saveRDS(aSwitchListFiltered_Setd1a,  "results_Setd1a/aSwitchListFiltered_Setd1a.rds")
 saveRDS(aSwitchListAnalyzed_Setd1a,  "results_Setd1a/aSwitchListAnalyzed_Setd1a.rds")
 saveRDS(aSwitchListAnalyzed2_Setd1a,  "results_Setd1a/aSwitchListAnalyzed2_Setd1a.rds")
+saveRDS(aSwitchListAnalyzed_0.025_Setd1a,  "results_Setd1a/aSwitchListAnalyzed_0.025_Setd1a.rds")
 
 salmonQuant2 <- readRDS("results_Setd1a/salmonQuant2.rds")
 aSwitchLost_Setd1a <- readRDS("results_Setd1a/aSwitchList_Setd1a.rds")
@@ -69,10 +80,23 @@ aSwitchListAnalyzed_Setd1a <- isoformSwitchTestSatuRn(
   reduceToSwitchingGenes = TRUE
 )
 
-# Try again with reduce to switching genes = FALSE
+#Try again with reduce to switching genes = FALSE
 
 aSwitchListAnalyzed2_Setd1a <- isoformSwitchTestSatuRn(
   switchAnalyzeRlist = aSwitchListFiltered_Setd1a,
   reduceToSwitchingGenes = FALSE
 )
 
+extractSwitchSummary(aSwitchListAnalyzed2_Setd1a)
+
+#Try again with dIF = 0.025
+
+aSwitchListAnalyzed_0.025_Setd1a <- isoformSwitchTestSatuRn(
+  switchAnalyzeRlist = aSwitchListFiltered_Setd1a,
+  dIFcutoff = 0.025,
+  reduceToSwitchingGenes = FALSE
+)
+
+extractSwitchSummary(aSwitchListAnalyzed_0.025_Setd1a)
+
+#Results = NULL, move onto age specific analysis
